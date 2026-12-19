@@ -1006,6 +1006,8 @@ a.price-card:hover, a.price-card:focus-visible { transform: translateY(-4px); bo
 .about-prologue-inner { max-width: 780px; margin: 0 auto; text-align: center; }
 .about-prologue-inner blockquote { margin: 14px 0 14px; color: var(--ink); font-size: clamp(20px, 2.6vw, 28px); font-weight: 800; line-height: 1.45; letter-spacing: -0.03em; }
 .about-prologue-inner p { max-width: 660px; margin: 0 auto; color: var(--caption); font-size: 16px; line-height: 1.85; word-break: keep-all; }
+.about-prologue .about-film { max-width: 960px; margin: 32px auto 0; }
+.about-prologue .about-film figcaption { justify-content: center; text-align: center; }
 .about-audience-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
 .about-audience-card { position: relative; min-height: 180px; padding: 22px 20px 42px; border: 1px solid var(--hairline); border-radius: var(--radius-md); background: #fff; color: inherit; box-shadow: var(--shadow-card); transition: transform .25s ease, border-color .25s ease, box-shadow .25s ease; }
 .about-audience-card:hover, .about-audience-card:focus-visible { transform: translateY(-3px); border-color: var(--accent); box-shadow: var(--shadow-lift); }
@@ -1534,6 +1536,8 @@ a.price-card:hover, a.price-card:focus-visible { transform: translateY(-4px); bo
 
 @media (max-width: 720px) {
   .about-prologue-inner { text-align: left; }
+  .about-prologue .about-film { margin-top: 22px; }
+  .about-prologue .about-film figcaption { text-align: left; }
   .about-prologue-inner blockquote { font-size: 25px; }
   .about-prologue-inner p { font-size: 15px; }
   .about-audience-grid, .about-bridge-grid { grid-template-columns: 1fr; gap: 10px; }
@@ -1852,6 +1856,7 @@ a.price-card:hover, a.price-card:focus-visible { transform: translateY(-4px); bo
 .fx-film-btn:hover { background: rgba(28, 28, 34, .78); }
 .fx-film-btn:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
 .fx-film-btn svg { width: 20px; height: 20px; fill: currentColor; }
+.fx-film-btn--full { gap: 6px; width: auto; padding: 0 16px 0 12px; font-size: 14px; font-weight: 700; white-space: nowrap; }
 .fx-film-btn .i-play, .fx-film-btn .i-sound { display: none; }
 .fx-film-frame.is-paused .i-pause { display: none; }
 .fx-film-frame.is-paused .i-play { display: block; }

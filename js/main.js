@@ -831,7 +831,8 @@
   });
 
   /* 연출 영상(data-autoplay-inview) — 화면에 40% 이상 보일 때만 소리 없이 재생, 벗어나거나 탭이 숨으면 정지.
-     preload="none"이라 화면 근처에 오기 전에는 내려받지 않는다. 동작 줄이기·데이터 절약이면 자동 재생 안 함(기본 컨트롤 유지). */
+     preload="none"이라 화면 근처에 오기 전에는 내려받지 않는다.
+     긴 영상은 소리 버튼 대신 data-film="full" 버튼 — 0초부터 소리와 함께 재생하고 기본 컨트롤(탐색·전체화면)로 넘긴다. 동작 줄이기·데이터 절약이면 자동 재생 안 함(기본 컨트롤 유지). */
   Array.prototype.forEach.call(document.querySelectorAll("video[data-autoplay-inview]"), function (v) {
     var frame = v.closest("figure") || v.parentNode;
     var ctrl = frame.querySelector(".fx-film-ctrl");
@@ -844,6 +845,7 @@
     ctrl.hidden = false;
     var btnPlay = ctrl.querySelector('[data-film="play"]');
     var btnSound = ctrl.querySelector('[data-film="sound"]');
+    var btnFull = ctrl.querySelector('[data-film="full"]');
     var userPaused = false, inView = false;
 
     function sync() {
@@ -863,7 +865,19 @@
       else { userPaused = true; v.pause(); }
       track("video_control", { action: v.paused ? "pause" : "play", video: vName });
     });
-    btnSound.addEventListener("click", function () {
+    if (btnFull) btnFull.addEventListener("click", function () {
+      userPaused = true; /* 이후 재생·정지는 기본 컨트롤로 방문자가 정한다(화면을 벗어나면 정지만) */
+      v.loop = false;
+      v.muted = false;
+      v.currentTime = 0;
+      v.setAttribute("controls", "");
+      ctrl.hidden = true;
+      v.focus({ preventScroll: true });
+      var p = v.play();
+      if (p && p.catch) p.catch(function () {});
+      track("video_control", { action: "watch_full", video: vName });
+    });
+    if (btnSound) btnSound.addEventListener("click", function () {
       v.muted = !v.muted;
       frame.classList.toggle("is-sound", !v.muted);
       btnSound.setAttribute("aria-pressed", String(!v.muted));
